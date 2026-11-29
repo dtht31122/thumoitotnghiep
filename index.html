@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GRADUATION 2026 — Nguyễn Thuỵ Yến Vy</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Editorial Serif, Calligraphic Script, Modern Sans & Technical Mono hỗ trợ đầy đủ tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        script: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        crimson: '#d32f2f',
+                        studioBg: '#eef1f5',
+                        ink: '#181a1f',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           1. FLORAL ARTWORK BACKGROUND (FROM POSTCARD.PSD)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #6b7f92;
+            color: #181a1f;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .floral-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url('./bg-floral.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .floral-backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.34) 100%);
+        }
+
+        .studio-stage {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 18px 16px 68px;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           2. 3D CARD ARCHITECTURE (MULTI-LAYERED METALLIC EDGE + PHYSICS)
+           ========================================================================== */
+        .card-stage-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .card-scene {
+            perspective: 1400px;
+            width: 320px;
+            height: 480px;
+            max-width: 86vw;
+            aspect-ratio: 2 / 3;
+            position: relative;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (max-width: 390px) {
+            .card-scene {
+                width: 296px;
+                height: 444px;
+            }
+        }
+
+        .card-object {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: grab;
+            will-change: transform;
+        }
+
+        .card-object:active {
+            cursor: grabbing;
+        }
+
+        /* Bóng đổ mềm lơ lửng bên dưới tấm thẻ */
+        .card-floating-shadow {
+            width: 230px;
+            height: 26px;
+            margin-top: 24px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.14) 50%, transparent 76%);
+            filter: blur(7px);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        /* Các lớp độ dày cạnh bạc kim loại (Multi-layered Silver Edge) */
+        .card-edge-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #d7dce4 0%, #f5f7fa 45%, #aeb6c2 75%, #e6eaf0 100%);
+            border: 1px solid rgba(160, 170, 185, 0.55);
+            pointer-events: none;
+        }
+
+        /* Hai mặt chính của thẻ */
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 24px 55px -14px rgba(15, 23, 42, 0.42),
+                0 0 0 1px rgba(175, 184, 198, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .card-front {
+            transform: translateZ(3.5px);
+            background-color: #7c92a6;
+        }
+
+        .card-back {
+            transform: rotateY(180deg) translateZ(3.5px);
+            background-color: #c7ccd2;
+        }
+
+        /* Hiệu ứng ánh sáng chéo Holographic / Specular Sheen động */
+        .card-specular-sheen {
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(118deg,
+                    transparent 32%,
+                    rgba(255, 255, 255, 0.14) 44%,
+                    rgba(255, 255, 255, 0.58) 50%,
+                    rgba(220, 232, 250, 0.18) 56%,
+                    transparent 68%);
+            transform: translateX(var(--sheen-x, -45%)) translateY(var(--sheen-y, 0%)) rotate(8deg);
+            pointer-events: none;
+            z-index: 25;
+            mix-blend-mode: overlay;
+            transition: transform 0.12s linear;
+        }
+
+        /* Lớp phản xạ sáng mềm theo góc nghiêng */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 35%),
+                    rgba(255, 255, 255, 0.45) 0%,
+                    rgba(255, 255, 255, 0.08) 36%,
+                    transparent 68%);
+            pointer-events: none;
+            z-index: 26;
+            opacity: 0.7;
+        }
+
+        /* Sóng nhạc tối giản */
+        .music-bar {
+            width: 2px;
+            height: 10px;
+            border-radius: 999px;
+            background-color: #e6c6e6;
+            transform-origin: bottom;
+            transform: scaleY(0.35);
+            transition: transform 0.2s ease;
+        }
+        .is-playing .music-bar {
+            animation: eqPulse 0.9s ease-in-out infinite alternate;
+        }
+        .is-playing .music-bar:nth-child(2) {
+            animation-delay: -0.3s;
+        }
+        .is-playing .music-bar:nth-child(3) {
+            animation-delay: -0.6s;
+        }
+        @keyframes eqPulse {
+            0% { transform: scaleY(0.28); }
+            100% { transform: scaleY(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background music: ./music.mp3 if present, otherwise YouTube Official Audio for BTS - SWIM -->
+    <audio id="bgMusic" loop preload="none" playsinline></audio>
+    <div id="ytMusicMount" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0;overflow:hidden;" aria-hidden="true">
+        <div id="ytPlayer"></div>
+    </div>
+
+    <!-- Nút bật/tắt nhạc tối giản góc dưới phải -->
+    <button id="btnMusicToggle" type="button" aria-label="Toggle background music SWIM - BTS"
+        class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#15202b]/85 backdrop-blur-xl border border-white/25 shadow-lg shadow-slate-950/35 text-[11px] text-slate-100 hover:bg-[#1d2b39] active:scale-95 transition-all">
+        <span class="inline-flex items-end gap-[2.5px] h-3" aria-hidden="true">
+            <span class="music-bar"></span>
+            <span class="music-bar"></span>
+            <span class="music-bar"></span>
+        </span>
+        <span id="musicLabel" class="font-medium tracking-tight">SWIM · BTS</span>
+    </button>
+
+    <!-- Intro Gate -->
+    <div id="introGate" class="fixed inset-0 z-50 flex items-center justify-center px-6 bg-[#0d141c]/90 backdrop-blur-2xl transition-all duration-700">
+        <div class="w-full max-w-sm text-center rounded-3xl bg-[#172330]/95 border border-white/20 shadow-[0_24px_64px_rgba(0,0,0,0.65)] px-6 py-9">
+            <p class="font-mono text-[10px] tracking-[0.22em] text-[#b4c7d9] uppercase">
+                GRADUATION 2026 · HCMC UAH
+            </p>
+            <div class="w-10 h-[1px] bg-[#e6c6e6]/55 mx-auto my-5"></div>
+
+            <p class="font-mono text-[10px] tracking-[0.2em] text-[#b4c7d9] uppercase">
+                Cordially Inviting
+            </p>
+            <p id="introGuestName" class="mt-2 font-serif text-2xl sm:text-[28px] font-medium text-white leading-snug">
+                You & Your Family
+            </p>
+            <p class="mt-2.5 text-[13px] text-slate-300">
+                To celebrate the graduation of <span class="text-[#f0d6f0] font-semibold">Nguyễn Thuỵ Yến Vy</span>
+            </p>
+
+            <button id="btnOpenCard" type="button"
+                class="mt-8 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white hover:bg-[#ecd3ec] text-[#121c26] text-xs font-semibold tracking-[0.2em] uppercase shadow-lg shadow-black/25 active:scale-95 transition-all">
+                <span>Open Invitation</span>
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#b4c7d9]">
+                ♪ SWIM · BTS
+            </p>
+        </div>
+    </div>
+
+    <!-- Nền bông hoa toàn trang lấy từ postcard.psd -->
+    <div class="floral-backdrop" aria-hidden="true"></div>
+
+    <!-- ==========================================================================
+         MAIN STUDIO STAGE: 3D CARD & GRADUATION DETAILS
+         ========================================================================== -->
+    <main class="studio-stage">
+
+        <!-- Minimal Header -->
+        <header
+            class="w-full max-w-md sm:max-w-xl flex items-center justify-between gap-3 z-10 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-white/90 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]">
+            <span class="font-mono font-medium shrink-0">NO. 2026-GRAD</span>
+            <span class="font-medium text-right truncate">Nguyễn Thuỵ Yến Vy</span>
+        </header>
+
+        <!-- Center: 3D Card -->
+        <section class="card-stage-wrapper mt-5 mb-1">
+            <div id="cardScene" class="card-scene">
+                <div id="cardObject" class="card-object" role="button" tabindex="0"
+                    aria-label="3D graduation invitation card. Tap to flip or swipe horizontally to rotate.">
+
+                    <!-- Multi-layered metallic edges -->
+                    <div class="card-edge-layer" style="transform: translateZ(-2.5px);"></div>
+                    <div class="card-edge-layer" style="transform: translateZ(-1.2px);"></div>
+                    <div class="card-edge-layer" style="transform: translateZ(0px);"></div>
+                    <div class="card-edge-layer" style="transform: translateZ(1.2px);"></div>
+                    <div class="card-edge-layer" style="transform: translateZ(2.5px);"></div>
+
+                    <!-- ==================== CARD FRONT ==================== -->
+                    <div class="card-face card-front">
+                        <div class="card-specular-sheen"></div>
+                        <div class="card-glare"></div>
+                        <img src="./card-front.jpg" alt="Graduation invitation card front"
+                            class="w-full h-full object-cover object-center select-none pointer-events-none"
+                            draggable="false">
+                    </div>
+
+                    <!-- ==================== CARD BACK ==================== -->
+                    <div class="card-face card-back">
+                        <div class="card-specular-sheen"></div>
+                        <div class="card-glare"></div>
+                        <img src="./card-back.jpg" alt="Graduation invitation card back"
+                            class="w-full h-full object-cover object-center select-none pointer-events-none"
+                            draggable="false">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Floating shadow -->
+            <div id="cardShadow" class="card-floating-shadow"></div>
+
+            <!-- Interaction hint -->
+            <p class="mt-2.5 text-[11px] text-white/90 tracking-wide drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]">
+                Tap card to flip · Swipe horizontally to rotate
+            </p>
+        </section>
+
+        <!-- ==========================================================================
+             CEREMONY DETAILS — DUSTY SLATE-BLUE GLASS & PASTEL LILAC THEME
+             ========================================================================== -->
+        <section id="ceremonyDetails" aria-label="Graduation ceremony details"
+            class="w-full max-w-md sm:max-w-xl mt-7 z-10">
+            <div
+                class="bg-[#16212c]/82 backdrop-blur-2xl rounded-2xl border border-white/25 shadow-[0_22px_54px_-16px_rgba(8,15,24,0.65)] px-5 py-6 sm:px-8 sm:py-7 text-slate-100">
+
+                <!-- 1. Guest Greeting & Invitation Letter -->
+                <div class="pb-5 border-b border-white/15">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="font-mono text-[10px] tracking-[0.2em] text-[#b4c7d9] uppercase">Cordially Inviting</p>
+                            <p id="infoGuestName"
+                                class="mt-1 text-lg sm:text-xl font-semibold text-white tracking-tight">You & Your Family
+                            </p>
+                            <p class="mt-1.5 text-[13px] text-slate-300 leading-relaxed">
+                                To join the graduation celebration of <span id="infoGraduateName"
+                                    class="text-[#f0d6f0] font-medium">Nguyễn Thuỵ Yến Vy</span>.
+                            </p>
+                        </div>
+                        <span class="shrink-0 w-2 h-2 rounded-full bg-[#e6c6e6] mt-1.5 shadow-[0_0_8px_rgba(230,198,230,0.75)]" aria-hidden="true"></span>
+                    </div>
+
+                    <!-- Invitation Message -->
+                    <div class="mt-4 pl-3.5 border-l-2 border-[#e6c6e6]/60">
+                        <p class="font-script italic text-[19px] sm:text-[21px] font-semibold text-[#f3dcf3] leading-snug">
+                            To the Special People in Vy's Life!
+                        </p>
+                        <p class="mt-1.5 text-[13px] sm:text-[13.5px] text-slate-200/95 leading-relaxed">
+                            You are warmly invited to join me in celebrating my graduation. It would mean so much to have you by my side as I mark this special milestone and create more beautiful memories together.
+                        </p>
+                        <p class="mt-2 font-script italic text-[16px] font-semibold text-[#f3dcf3] text-right">
+                            With love, Yến Vy
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Real-time Countdown -->
+                <div class="py-5 border-b border-white/15">
+                    <div class="grid grid-cols-4 divide-x divide-white/15 text-center">
+                        <div class="px-1">
+                            <div id="cdDays"
+                                class="font-mono text-2xl sm:text-[26px] font-medium text-white tabular-nums">00
+                            </div>
+                            <div class="text-[10px] tracking-[0.14em] text-[#adc0d2] uppercase mt-1">Days</div>
+                        </div>
+                        <div class="px-1">
+                            <div id="cdHours"
+                                class="font-mono text-2xl sm:text-[26px] font-medium text-white tabular-nums">00
+                            </div>
+                            <div class="text-[10px] tracking-[0.14em] text-[#adc0d2] uppercase mt-1">Hours</div>
+                        </div>
+                        <div class="px-1">
+                            <div id="cdMinutes"
+                                class="font-mono text-2xl sm:text-[26px] font-medium text-white tabular-nums">00
+                            </div>
+                            <div class="text-[10px] tracking-[0.14em] text-[#adc0d2] uppercase mt-1">Mins</div>
+                        </div>
+                        <div class="px-1">
+                            <div id="cdSeconds"
+                                class="font-mono text-2xl sm:text-[26px] font-medium text-[#e8c8e8] tabular-nums">00</div>
+                            <div class="text-[10px] tracking-[0.14em] text-[#adc0d2] uppercase mt-1">Secs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Date & Time, Venue & Parking -->
+                <div class="divide-y divide-white/15 text-[13px]">
+                    <div class="py-4 flex items-baseline justify-between gap-4">
+                        <span class="font-mono text-[10px] tracking-[0.16em] text-[#adc0d2] uppercase shrink-0">Date & Time</span>
+                        <span id="infoDateTime" class="text-right font-medium text-white">Thursday, Dec 3, 2026 · 07:30 AM – 12:00 PM</span>
+                    </div>
+
+                    <div class="py-4 flex items-start justify-between gap-4">
+                        <span
+                            class="font-mono text-[10px] tracking-[0.16em] text-[#adc0d2] uppercase shrink-0 pt-0.5">Venue</span>
+                        <div class="text-right">
+                            <p id="infoVenue" class="font-medium text-white">Main Hall, Ho Chi Minh City University of Architecture</p>
+                            <p id="infoAddress" class="text-xs text-slate-300 mt-0.5">196 Pasteur Street, Xuan Hoa Ward, Ho Chi Minh City, Vietnam</p>
+                            <a id="infoMapsBtn"
+                                href="https://maps.google.com/?q=196+Pasteur+Street+Xuan+Hoa+Ward+Ho+Chi+Minh+City+Vietnam"
+                                target="_blank" rel="noopener noreferrer"
+                                class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#f0d6f0] hover:text-white hover:underline">
+                                <span>Open in Google Maps</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="py-4 flex items-start justify-between gap-4">
+                        <span
+                            class="font-mono text-[10px] tracking-[0.16em] text-[#adc0d2] uppercase shrink-0 pt-0.5">Parking</span>
+                        <div class="text-right space-y-2 max-w-[280px] sm:max-w-[350px]">
+                            <p class="text-[11.5px] text-slate-300 leading-snug">
+                                On-campus parking is unavailable. Nearby parking lots:
+                            </p>
+                            <div class="flex flex-col items-end gap-1.5">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Cong+vien+CLB+Phan+Dinh+Phung+8+Vo+Van+Tan+Quan+3+Ho+Chi+Minh+City"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition-colors">
+                                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#e6c6e6] text-[#16212c] font-semibold">1</span>
+                                    <span class="text-left">Phan Dinh Phung Club Park · 8 Vo Van Tan</span>
+                                    <span class="text-[#f0d6f0]" aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Bo+Giao+duc+va+Dao+tao+3+Cong+truong+Quoc+te+Quan+3+Ho+Chi+Minh+City"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition-colors">
+                                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#e6c6e6] text-[#16212c] font-semibold">2</span>
+                                    <span class="text-left">Ministry of Education · 3 Cong Truong Quoc Te</span>
+                                    <span class="text-[#f0d6f0]" aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Event Schedule -->
+                <div class="pt-5 border-t border-white/15">
+                    <p class="font-mono text-[10px] tracking-[0.18em] text-[#adc0d2] uppercase mb-3.5">Schedule</p>
+                    <div class="space-y-3 text-[13px]">
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-mono text-xs text-[#adc0d2] w-[90px] shrink-0">07:30 – 08:00</span>
+                            <span class="text-slate-200">Guest Welcome &amp; Pre-Ceremony Photos</span>
+                        </div>
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-mono text-xs font-semibold text-[#f0d6f0] w-[90px] shrink-0">08:00 – 10:00</span>
+                            <span class="text-white font-medium">Official Graduation Ceremony</span>
+                        </div>
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-mono text-xs text-[#adc0d2] w-[90px] shrink-0">10:00 – 12:00</span>
+                            <span class="text-slate-200">Meet &amp; Greet, Photos &amp; Celebration</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="mt-5 text-center font-mono text-[10px] tracking-[0.2em] text-white/85 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)] uppercase">
+                GRADUATION 2026 · HCMC UNIVERSITY OF ARCHITECTURE
+            </p>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: 3D PHYSICS & URL PERSONALIZATION
+         ========================================================================== -->
+    <script>
+            (function () {
+                'use strict';
+
+                // ------------------------------------------------------------------
+                // 1. DEFAULT DATA & URL ATTENDEE PARAM
+                // ------------------------------------------------------------------
+                function getAttendeeFromUrl() {
+                    const params = new URLSearchParams(window.location.search);
+                    const keys = ['guest', 'to', 'khach', 'attendee', 'name', 'ten', 'n'];
+                    for (const key of keys) {
+                        const val = params.get(key);
+                        if (val && val.trim()) return val.trim();
+                    }
+                    const entries = Array.from(params.entries());
+                    if (entries.length === 1 && entries[0][0] && entries[0][1] === '' && !entries[0][0].startsWith('utm_')) {
+                        return entries[0][0].trim();
+                    }
+                    return '';
+                }
+
+                const DEFAULT_GUEST_LABEL = 'You & Your Family';
+
+                const state = {
+                    name: 'Nguyễn Thuỵ Yến Vy',
+                    attendee: getAttendeeFromUrl(),
+                    header: 'GRADUATION 2026',
+                    sub1: 'GRADUATION CEREMONY',
+                    sub2: 'OFFICIAL INVITATION CARD',
+                    dateIso: '2026-12-03T07:30',
+                    dateDisplay: 'Thursday, Dec 3, 2026 · 07:30 AM – 12:00 PM',
+                    venue: 'Main Hall, Ho Chi Minh City University of Architecture',
+                    address: '196 Pasteur Street, Xuan Hoa Ward, Ho Chi Minh City, Vietnam'
+                };
+
+                // ------------------------------------------------------------------
+                // 2. CẬP NHẬT GIAO DIỆN TỪ STATE & URL PARAM
+                // ------------------------------------------------------------------
+                function setTextIfExists(id, value) {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = value;
+                }
+
+                function syncUI() {
+                    setTextIfExists('infoGraduateName', state.name);
+
+                    const guestLabel = state.attendee || DEFAULT_GUEST_LABEL;
+                    setTextIfExists('introGuestName', guestLabel);
+                    setTextIfExists('infoGuestName', guestLabel);
+
+                    setTextIfExists('infoDateTime', state.dateDisplay);
+                    setTextIfExists('infoVenue', state.venue);
+                    setTextIfExists('infoAddress', state.address);
+
+                    const mapsBtn = document.getElementById('infoMapsBtn');
+                    if (mapsBtn) {
+                        mapsBtn.href = `https://maps.google.com/?q=${encodeURIComponent(state.venue + ', ' + state.address)}`;
+                    }
+                }
+
+                // ------------------------------------------------------------------
+                // 3. ENGINE VẬT LÝ 3D CHO TẤM THẺ (AUTO 360°, DRAG, TILT, FLIP 180°)
+                // ------------------------------------------------------------------
+                const cardObject = document.getElementById('cardObject');
+                const cardScene = document.getElementById('cardScene');
+                const cardShadow = document.getElementById('cardShadow');
+                const sheens = document.querySelectorAll('.card-specular-sheen');
+                const glares = document.querySelectorAll('.card-glare');
+
+                let currentRotY = -360; // Bắt đầu từ -360 để xoay 1 vòng mượt về 0 lúc mở trang
+                let targetRotY = 0;
+                let currentRotX = 0;
+                let targetRotX = 0;
+
+                let isDragging = false;
+                let dragStartX = 0;
+                let dragStartRotY = 0;
+                let totalDragDist = 0;
+
+                function animateCard() {
+                    const ease = isDragging ? 0.25 : 0.085;
+                    currentRotY += (targetRotY - currentRotY) * ease;
+                    currentRotX += (targetRotX - currentRotX) * ease;
+
+                    cardObject.style.transform = `rotateX(${currentRotX.toFixed(2)}deg) rotateY(${currentRotY.toFixed(2)}deg)`;
+
+                    const normY = ((currentRotY % 360) + 360) % 360;
+                    const sheenOffset = Math.sin((normY * Math.PI) / 180) * 55 + (currentRotX * 1.5);
+                    sheens.forEach((el) => {
+                        el.style.setProperty('--sheen-x', `${sheenOffset.toFixed(1)}%`);
+                    });
+
+                    const shadowScale = 0.72 + Math.abs(Math.cos((normY * Math.PI) / 180)) * 0.28;
+                    cardShadow.style.transform = `scaleX(${shadowScale.toFixed(2)})`;
+
+                    requestAnimationFrame(animateCard);
+                }
+
+                function flipCard180() {
+                    const snapped = Math.round(targetRotY / 180) * 180;
+                    targetRotY = snapped + 180;
+                }
+
+                let autoFlipTimer = null;
+                function startAutoFlip() {
+                    clearInterval(autoFlipTimer);
+                    autoFlipTimer = setInterval(() => {
+                        if (!isDragging && !document.hidden) {
+                            flipCard180();
+                        }
+                    }, 3000);
+                }
+
+                cardScene.addEventListener('pointerdown', (e) => {
+                    isDragging = true;
+                    dragStartX = e.clientX;
+                    dragStartRotY = targetRotY;
+                    totalDragDist = 0;
+                    clearInterval(autoFlipTimer);
+                    cardScene.setPointerCapture(e.pointerId);
+                });
+
+                cardScene.addEventListener('pointermove', (e) => {
+                    const rect = cardScene.getBoundingClientRect();
+                    const relX = (e.clientX - rect.left) / rect.width;
+                    const relY = (e.clientY - rect.top) / rect.height;
+
+                    glares.forEach((el) => {
+                        el.style.setProperty('--glare-x', `${(relX * 100).toFixed(1)}%`);
+                        el.style.setProperty('--glare-y', `${(relY * 100).toFixed(1)}%`);
+                    });
+
+                    if (isDragging) {
+                        const deltaX = e.clientX - dragStartX;
+                        totalDragDist = Math.abs(deltaX);
+                        targetRotY = dragStartRotY + deltaX * 0.65;
+                        targetRotX = -((relY - 0.5) * 14);
+                    } else if (e.pointerType === 'mouse') {
+                        targetRotX = -((relY - 0.5) * 16);
+                        const snapped = Math.round(targetRotY / 180) * 180;
+                        targetRotY = snapped + (relX - 0.5) * 16;
+                    }
+                });
+
+                function endPointer(e) {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    try { cardScene.releasePointerCapture(e.pointerId); } catch (_) { }
+
+                    if (totalDragDist < 8) {
+                        flipCard180();
+                    } else {
+                        targetRotY = Math.round(targetRotY / 180) * 180;
+                    }
+                    targetRotX = 0;
+                    startAutoFlip();
+                }
+
+                cardScene.addEventListener('pointerup', endPointer);
+                cardScene.addEventListener('pointercancel', endPointer);
+
+                cardScene.addEventListener('mouseleave', () => {
+                    if (!isDragging) {
+                        targetRotX = 0;
+                        targetRotY = Math.round(targetRotY / 180) * 180;
+                    }
+                });
+
+                cardObject.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        flipCard180();
+                        startAutoFlip();
+                    }
+                });
+
+                // ------------------------------------------------------------------
+                // 4. ĐẾM NGƯỢC THỜI GIAN THỰC
+                // ------------------------------------------------------------------
+                function updateCountdown() {
+                    const target = new Date(state.dateIso).getTime();
+                    const diff = target - Date.now();
+                    if (isNaN(target) || diff <= 0) {
+                        ['cdDays', 'cdHours', 'cdMinutes', 'cdSeconds'].forEach((id) => {
+                            document.getElementById(id).textContent = '00';
+                        });
+                        return;
+                    }
+                    const d = Math.floor(diff / 86400000);
+                    const h = Math.floor((diff / 3600000) % 24);
+                    const m = Math.floor((diff / 60000) % 60);
+                    const s = Math.floor((diff / 1000) % 60);
+
+                    document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+                    document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+                    document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+                    document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+                }
+                setInterval(updateCountdown, 1000);
+
+                // ------------------------------------------------------------------
+                // 5. NHẠC NỀN JUNG KOOK — STILL WITH YOU (AUTOPLAY + UNLOCK ON TAP)
+                // ------------------------------------------------------------------
+                const btnMusicToggle = document.getElementById('btnMusicToggle');
+                const musicLabel = document.getElementById('musicLabel');
+                const bgMusic = document.getElementById('bgMusic');
+
+                let musicMode = 'detecting'; // 'mp3' | 'youtube'
+                let isMusicPlaying = false;
+                let userPaused = false;
+                let ytPlayer = null;
+                let ytReady = false;
+                let ytWaitingUnmute = false;
+                let cardOpened = false;
+
+                const introGate = document.getElementById('introGate');
+                const btnOpenCard = document.getElementById('btnOpenCard');
+
+                function updateMusicUI(playing) {
+                    isMusicPlaying = playing;
+                    btnMusicToggle.classList.toggle('is-playing', playing);
+                    musicLabel.textContent = playing
+                        ? 'SWIM · BTS'
+                        : 'Tap to play · SWIM (BTS)';
+                }
+
+                function tryStartMusic(fromGesture = false) {
+                    if (userPaused || isMusicPlaying) return;
+                    if (musicMode === 'mp3') {
+                        bgMusic.volume = 0.75;
+                        const p = bgMusic.play();
+                        if (p && typeof p.then === 'function') {
+                            p.then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+                        }
+                    } else if (musicMode === 'youtube' && ytReady && ytPlayer) {
+                        try {
+                            ytPlayer.unMute();
+                            ytPlayer.setVolume(75);
+                            ytPlayer.playVideo();
+                            ytWaitingUnmute = false;
+                            if (fromGesture) {
+                                updateMusicUI(true);
+                            }
+                        } catch (_) {}
+                    }
+                }
+
+                ['touchstart', 'pointerdown', 'click', 'keydown'].forEach((evt) => {
+                    document.addEventListener(evt, (e) => {
+                        if (e.target && btnMusicToggle.contains(e.target)) return;
+                        if (!isMusicPlaying && !userPaused) {
+                            tryStartMusic(true);
+                        }
+                    }, { passive: true });
+                });
+
+                btnMusicToggle.addEventListener('click', () => {
+                    if (isMusicPlaying) {
+                        userPaused = true;
+                        if (musicMode === 'mp3') {
+                            bgMusic.pause();
+                        } else if (ytReady && ytPlayer) {
+                            ytPlayer.pauseVideo();
+                        }
+                        updateMusicUI(false);
+                    } else {
+                        userPaused = false;
+                        tryStartMusic(true);
+                    }
+                });
+
+                function loadYouTubeMusic() {
+                    musicMode = 'youtube';
+                    window.onYouTubeIframeAPIReady = function () {
+                        const playerVars = {
+                            autoplay: 1,
+                            loop: 1,
+                            playlist: 'esBNCgyf4Lc',
+                            controls: 0,
+                            disablekb: 1,
+                            fs: 0,
+                            playsinline: 1,
+                            rel: 0
+                        };
+                        if (window.location.origin && window.location.origin !== 'null') {
+                            playerVars.origin = window.location.origin;
+                        }
+
+                        ytPlayer = new YT.Player('ytPlayer', {
+                            height: '1',
+                            width: '1',
+                            videoId: 'esBNCgyf4Lc', // BTS - SWIM (Official Audio)
+                            playerVars,
+                            events: {
+                                onReady: (event) => {
+                                    ytReady = true;
+                                    if (userPaused) return;
+                                    // Thử phát có tiếng ngay lúc vào trang
+                                    event.target.unMute();
+                                    event.target.setVolume(75);
+                                    event.target.playVideo();
+
+                                    // Nếu trình duyệt chặn autoplay có tiếng, phát ngầm (mute) để sẵn sàng bật tiếng tức thì khi chạm
+                                    setTimeout(() => {
+                                        if (userPaused || isMusicPlaying) return;
+                                        try {
+                                            if (event.target.getPlayerState() !== YT.PlayerState.PLAYING) {
+                                                ytWaitingUnmute = true;
+                                                event.target.mute();
+                                                event.target.playVideo();
+                                            }
+                                        } catch (_) {}
+                                    }, 700);
+                                },
+                                onStateChange: (event) => {
+                                    if (event.data === YT.PlayerState.PLAYING) {
+                                        const muted = typeof event.target.isMuted === 'function' && event.target.isMuted();
+                                        updateMusicUI(!muted && !ytWaitingUnmute);
+                                    } else if (event.data === YT.PlayerState.PAUSED) {
+                                        updateMusicUI(false);
+                                    } else if (event.data === YT.PlayerState.ENDED) {
+                                        event.target.playVideo();
+                                    }
+                                }
+                            }
+                        });
+                    };
+
+                    const tag = document.createElement('script');
+                    tag.src = 'https://www.youtube.com/iframe_api';
+                    document.head.appendChild(tag);
+                }
+
+                function initMusicPlayer() {
+                    updateMusicUI(false);
+                    fetch('./music.mp3', { method: 'HEAD' })
+                        .then((res) => {
+                            if (res.ok) {
+                                musicMode = 'mp3';
+                                bgMusic.src = './music.mp3';
+                                bgMusic.preload = 'auto';
+                                tryStartMusic(false);
+                            } else {
+                                loadYouTubeMusic();
+                            }
+                        })
+                        .catch(() => {
+                            loadYouTubeMusic();
+                        });
+                }
+
+                // Khởi tạo giao diện & nhạc sớm ngay khi script chạy
+                syncUI();
+                initMusicPlayer();
+
+                btnOpenCard.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (cardOpened) return;
+                    cardOpened = true;
+                    userPaused = false;
+                    tryStartMusic(true);
+
+                    // Mở bìa thiệp mượt mà & bắt đầu vòng xoay giới thiệu thẻ 3D
+                    introGate.classList.add('opacity-0', 'pointer-events-none', 'scale-[1.02]');
+                    setTimeout(() => {
+                        introGate.style.display = 'none';
+                    }, 700);
+
+                    currentRotY = -360;
+                    targetRotY = 0;
+                    startAutoFlip();
+                });
+
+                // ------------------------------------------------------------------
+                // 6. KHỞI CHẠY HIỆU ỨNG LÚC TẢI TRANG
+                // ------------------------------------------------------------------
+                window.addEventListener('load', () => {
+                    syncUI();
+                    updateCountdown();
+                    animateCard();
+                });
+            })();
+    </script>
+</body>
+
+</html>
