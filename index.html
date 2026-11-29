@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -50,13 +50,13 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Background Satin + Subtle Architectural Grid Overlay */
+        /* Background Hoa Huệ (BGNew.jpg) + Subtle Architectural Grid Overlay */
         .satin-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background-image: url('./bg-web.jpg');
+            background-image: url('./BGNew.jpg');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -67,8 +67,8 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
             background-size: 48px 48px;
         }
 
@@ -76,12 +76,12 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 30% 35%, rgba(12, 24, 42, 0.22) 0%, rgba(6, 12, 24, 0.62) 100%);
+            background: radial-gradient(circle at 45% 40%, rgba(15, 30, 56, 0.12) 0%, rgba(10, 22, 44, 0.38) 100%);
         }
 
         /* Frosted Bento Glass Surface */
         .bento-glass {
-            background: linear-gradient(155deg, rgba(16, 29, 48, 0.78) 0%, rgba(10, 19, 33, 0.86) 100%);
+            background: linear-gradient(155deg, rgb(52 89 143 / 0%) 0%, rgb(16 30 51 / 86%) 100%);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border: 1px solid rgba(255, 255, 255, 0.16);
@@ -90,7 +90,7 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
-        /* 3D Card Architecture */
+        /* 3D Card Architecture (Vertical 9:16 Full Card) */
         .card-stage-wrapper {
             position: relative;
             z-index: 10;
@@ -99,13 +99,13 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            margin-top: calc(min(400px, 80vw) * 0.365 + 8px);
+            margin-top: 8px;
         }
 
         .card-scene {
             perspective: 1400px;
-            width: min(400px, 80vw);
-            aspect-ratio: 965 / 672;
+            width: min(300px, 78vw);
+            aspect-ratio: 9 / 16;
             height: auto;
             position: relative;
             touch-action: pan-y;
@@ -127,9 +127,9 @@
         }
 
         .card-floating-shadow {
-            width: min(310px, 64vw);
-            height: 20px;
-            margin-top: 38px;
+            width: min(220px, 58vw);
+            height: 22px;
+            margin-top: 24px;
             border-radius: 50%;
             background: radial-gradient(ellipse at center, rgba(4, 10, 20, 0.58) 0%, rgba(4, 10, 20, 0.18) 52%, transparent 78%);
             filter: blur(8px);
@@ -140,7 +140,7 @@
         .card-edge-layer {
             position: absolute;
             inset: 0;
-            border-radius: 20px;
+            border-radius: 22px;
             background: linear-gradient(135deg, #d7dce4 0%, #f5f7fa 45%, #aeb6c2 75%, #e6eaf0 100%);
             border: 1px solid rgba(160, 170, 185, 0.55);
             pointer-events: none;
@@ -151,63 +151,25 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            border-radius: 20px;
+            border-radius: 22px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            overflow: visible;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 24px 55px -14px rgba(4, 10, 22, 0.55),
+                0 0 0 1px rgba(175, 184, 198, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.85);
         }
 
         .card-front {
             transform: translateZ(3.5px);
+            background-color: #3e5b78;
         }
 
         .card-back {
             transform: rotateY(180deg) translateZ(3.5px);
-        }
-
-        .card-back-inner-card {
-            position: absolute;
-            left: 3.1088%;
-            top: 22.3214%;
-            width: 93.3679%;
-            height: 73.2143%;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 4px;
-            z-index: 1;
-            user-select: none;
-            pointer-events: none;
-        }
-
-        .card-back-mirror {
-            position: absolute;
-            inset: 0;
-            transform: scaleX(-1);
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        .card-front-sheen-clip {
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 20;
-        }
-
-        .card-front-artwork {
-            position: absolute;
-            left: -4.3523%;
-            top: -52.2321%;
-            width: 111.9171%;
-            height: 163.6905%;
-            max-width: none;
-            max-height: none;
-            object-fit: fill;
-            filter: drop-shadow(0 20px 36px rgba(4, 10, 22, 0.52));
-            user-select: none;
-            pointer-events: none;
+            background-color: #9ba0a6;
         }
 
         .card-specular-sheen {
@@ -333,7 +295,7 @@
         </div>
     </div>
 
-    <!-- Satin Silk + Subtle Grid Backdrop -->
+    <!-- Background Hoa Huệ (BGNew.jpg) + Subtle Grid Backdrop -->
     <div class="satin-backdrop" aria-hidden="true"></div>
 
     <!-- ==========================================================================
@@ -342,7 +304,7 @@
     <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24">
 
         <!-- Top Editorial Bar -->
-        <header class="flex items-center justify-between gap-4 pb-4 border-b border-white/15 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-slate-200/90">
+        <header class="flex items-center justify-between gap-4 pb-4 border-b border-white/25 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-white drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)]">
             <span class="inline-flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-sky-200"></span>
                 <span>NO. 2026-GRAD · UAH K21</span>
@@ -369,29 +331,20 @@
 
                             <!-- FRONT -->
                             <div class="card-face card-front">
-                                <img src="./card-front.png" alt="Graduation invitation card front"
-                                    class="card-front-artwork"
+                                <div class="card-specular-sheen"></div>
+                                <div class="card-glare"></div>
+                                <img src="./card-front.jpg" alt="Graduation invitation card front"
+                                    class="w-full h-full object-cover object-center select-none pointer-events-none"
                                     draggable="false">
-                                <div class="card-front-sheen-clip">
-                                    <div class="card-specular-sheen"></div>
-                                    <div class="card-glare"></div>
-                                </div>
                             </div>
 
                             <!-- BACK -->
                             <div class="card-face card-back">
+                                <div class="card-specular-sheen"></div>
+                                <div class="card-glare"></div>
                                 <img src="./card-back.jpg" alt="Graduation invitation card back"
-                                    class="card-back-inner-card"
+                                    class="w-full h-full object-cover object-center select-none pointer-events-none"
                                     draggable="false">
-                                <div class="card-back-mirror">
-                                    <img src="./card-holder-frame.png" alt="" aria-hidden="true"
-                                        class="card-front-artwork"
-                                        draggable="false">
-                                </div>
-                                <div class="card-front-sheen-clip">
-                                    <div class="card-specular-sheen"></div>
-                                    <div class="card-glare"></div>
-                                </div>
                             </div>
 
                         </div>
@@ -416,7 +369,7 @@
                         Flip ↻
                     </button>
                 </div>
-                <p class="mt-2.5 text-[11px] text-slate-300/80 tracking-wide text-center">
+                <p class="mt-2.5 text-[11px] text-white/95 tracking-wide text-center drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)]">
                     Drag card to inspect 3D · Tap to flip
                 </p>
             </section>
@@ -584,7 +537,7 @@
             </section>
         </div>
 
-        <footer class="mt-10 text-center font-mono text-[10px] tracking-[0.22em] text-slate-300/75 uppercase">
+        <footer class="mt-10 text-center font-mono text-[10px] tracking-[0.22em] text-white/90 drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)] uppercase">
             GRADUATION 2026 · HCMC UNIVERSITY OF ARCHITECTURE · PHẠM NGỌC HUỆ
         </footer>
     </main>
