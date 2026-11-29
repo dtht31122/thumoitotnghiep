@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GRADUATION 2026 — Nguyễn Thuỵ Yến Vy</title>
+    <title>GRADUATION 2026 — Phạm Ngọc Huệ</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -38,7 +38,7 @@
 
     <style>
         /* ==========================================================================
-           1. FLORAL ARTWORK BACKGROUND (FROM POSTCARD.PSD)
+           1. SATIN SILK BACKGROUND (BG-WEB)
            ========================================================================== */
         * {
             box-sizing: border-box;
@@ -52,7 +52,7 @@
             width: 100%;
             min-height: 100vh;
             font-family: 'Inter', system-ui, sans-serif;
-            background-color: #6b7f92;
+            background-color: #102033;
             color: #181a1f;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -63,7 +63,7 @@
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background-image: url('./bg-floral.jpg');
+            background-image: url('./bg-web.jpg');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -73,7 +73,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.34) 100%);
+            background: radial-gradient(circle at 50% 38%, rgba(8, 15, 28, 0.12) 0%, rgba(8, 15, 28, 0.42) 100%);
         }
 
         .studio-stage {
@@ -100,26 +100,18 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            margin: 10px 0;
+            margin: calc(min(440px, 84vw) * 0.365 + 18px) 0 10px;
         }
 
         .card-scene {
             perspective: 1400px;
-            width: 320px;
-            height: 480px;
-            max-width: 86vw;
-            aspect-ratio: 2 / 3;
+            width: min(440px, 84vw);
+            aspect-ratio: 965 / 672;
+            height: auto;
             position: relative;
             touch-action: pan-y;
             user-select: none;
             -webkit-user-select: none;
-        }
-
-        @media (max-width: 390px) {
-            .card-scene {
-                width: 296px;
-                height: 444px;
-            }
         }
 
         .card-object {
@@ -137,11 +129,11 @@
 
         /* Bóng đổ mềm lơ lửng bên dưới tấm thẻ */
         .card-floating-shadow {
-            width: 230px;
-            height: 26px;
-            margin-top: 24px;
+            width: min(340px, 70vw);
+            height: 22px;
+            margin-top: 44px;
             border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.14) 50%, transparent 76%);
+            background: radial-gradient(ellipse at center, rgba(6, 12, 24, 0.52) 0%, rgba(6, 12, 24, 0.18) 50%, transparent 76%);
             filter: blur(7px);
             transition: transform 0.2s ease, opacity 0.2s ease;
             pointer-events: none;
@@ -151,7 +143,7 @@
         .card-edge-layer {
             position: absolute;
             inset: 0;
-            border-radius: 22px;
+            border-radius: 20px;
             background: linear-gradient(135deg, #d7dce4 0%, #f5f7fa 45%, #aeb6c2 75%, #e6eaf0 100%);
             border: 1px solid rgba(160, 170, 185, 0.55);
             pointer-events: none;
@@ -163,7 +155,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            border-radius: 22px;
+            border-radius: 20px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             overflow: hidden;
@@ -176,12 +168,63 @@
 
         .card-front {
             transform: translateZ(3.5px);
-            background-color: #7c92a6;
+            background-color: transparent;
+            overflow: visible;
+            border: none;
+            box-shadow: none;
+        }
+
+        .card-front-sheen-clip {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .card-front-artwork {
+            position: absolute;
+            left: -4.3523%;
+            top: -52.2321%;
+            width: 111.9171%;
+            height: 163.6905%;
+            max-width: none;
+            max-height: none;
+            object-fit: fill;
+            filter: drop-shadow(0 20px 36px rgba(6, 12, 24, 0.48));
+            user-select: none;
+            pointer-events: none;
         }
 
         .card-back {
             transform: rotateY(180deg) translateZ(3.5px);
-            background-color: #c7ccd2;
+            background-color: transparent;
+            overflow: visible;
+            border: none;
+            box-shadow: none;
+        }
+
+        .card-back-inner-card {
+            position: absolute;
+            left: 3.1088%;
+            top: 22.3214%;
+            width: 93.3679%;
+            height: 73.2143%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 4px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .card-back-mirror {
+            position: absolute;
+            inset: 0;
+            transform: scaleX(-1);
+            z-index: 5;
+            pointer-events: none;
         }
 
         /* Hiệu ứng ánh sáng chéo Holographic / Specular Sheen động */
@@ -242,21 +285,21 @@
 
 <body>
 
-    <!-- Background music: ./music.mp3 if present, otherwise YouTube Official Audio for BTS - SWIM -->
+    <!-- Background music: ./music.mp3 if present, otherwise YouTube Official Lyric Video for Taylor Swift - Snow On The Beach (ft. Lana Del Rey) -->
     <audio id="bgMusic" loop preload="none" playsinline></audio>
     <div id="ytMusicMount" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0;overflow:hidden;" aria-hidden="true">
         <div id="ytPlayer"></div>
     </div>
 
     <!-- Nút bật/tắt nhạc tối giản góc dưới phải -->
-    <button id="btnMusicToggle" type="button" aria-label="Toggle background music SWIM - BTS"
+    <button id="btnMusicToggle" type="button" aria-label="Toggle background music Snow On The Beach - Taylor Swift ft. Lana Del Rey"
         class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#15202b]/85 backdrop-blur-xl border border-white/25 shadow-lg shadow-slate-950/35 text-[11px] text-slate-100 hover:bg-[#1d2b39] active:scale-95 transition-all">
         <span class="inline-flex items-end gap-[2.5px] h-3" aria-hidden="true">
             <span class="music-bar"></span>
             <span class="music-bar"></span>
             <span class="music-bar"></span>
         </span>
-        <span id="musicLabel" class="font-medium tracking-tight">SWIM · BTS</span>
+        <span id="musicLabel" class="font-medium tracking-tight">Snow On The Beach · Taylor Swift</span>
     </button>
 
     <!-- Intro Gate -->
@@ -274,7 +317,7 @@
                 You & Your Family
             </p>
             <p class="mt-2.5 text-[13px] text-slate-300">
-                To celebrate the graduation of <span class="text-[#f0d6f0] font-semibold">Nguyễn Thuỵ Yến Vy</span>
+                To celebrate the graduation of <span class="text-[#f0d6f0] font-semibold">Phạm Ngọc Huệ</span>
             </p>
 
             <button id="btnOpenCard" type="button"
@@ -284,12 +327,12 @@
             </button>
 
             <p class="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#b4c7d9]">
-                ♪ SWIM · BTS
+                ♪ Snow On The Beach (ft. Lana Del Rey)
             </p>
         </div>
     </div>
 
-    <!-- Nền bông hoa toàn trang lấy từ postcard.psd -->
+    <!-- Nền lụa xanh toàn trang (bg-web.jpg) -->
     <div class="floral-backdrop" aria-hidden="true"></div>
 
     <!-- ==========================================================================
@@ -301,11 +344,11 @@
         <header
             class="w-full max-w-md sm:max-w-xl flex items-center justify-between gap-3 z-10 text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-white/90 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]">
             <span class="font-mono font-medium shrink-0">NO. 2026-GRAD</span>
-            <span class="font-medium text-right truncate">Nguyễn Thuỵ Yến Vy</span>
+            <span class="font-medium text-right truncate">Phạm Ngọc Huệ</span>
         </header>
 
         <!-- Center: 3D Card -->
-        <section class="card-stage-wrapper mt-5 mb-1">
+        <section class="card-stage-wrapper mb-1">
             <div id="cardScene" class="card-scene">
                 <div id="cardObject" class="card-object" role="button" tabindex="0"
                     aria-label="3D graduation invitation card. Tap to flip or swipe horizontally to rotate.">
@@ -319,20 +362,29 @@
 
                     <!-- ==================== CARD FRONT ==================== -->
                     <div class="card-face card-front">
-                        <div class="card-specular-sheen"></div>
-                        <div class="card-glare"></div>
-                        <img src="./card-front.jpg" alt="Graduation invitation card front"
-                            class="w-full h-full object-cover object-center select-none pointer-events-none"
+                        <img src="./card-front.png" alt="Graduation invitation card front"
+                            class="card-front-artwork"
                             draggable="false">
+                        <div class="card-front-sheen-clip">
+                            <div class="card-specular-sheen"></div>
+                            <div class="card-glare"></div>
+                        </div>
                     </div>
 
                     <!-- ==================== CARD BACK ==================== -->
                     <div class="card-face card-back">
-                        <div class="card-specular-sheen"></div>
-                        <div class="card-glare"></div>
                         <img src="./card-back.jpg" alt="Graduation invitation card back"
-                            class="w-full h-full object-cover object-center select-none pointer-events-none"
+                            class="card-back-inner-card"
                             draggable="false">
+                        <div class="card-back-mirror">
+                            <img src="./card-holder-frame.png" alt="" aria-hidden="true"
+                                class="card-front-artwork"
+                                draggable="false">
+                        </div>
+                        <div class="card-front-sheen-clip">
+                            <div class="card-specular-sheen"></div>
+                            <div class="card-glare"></div>
+                        </div>
                     </div>
 
                 </div>
@@ -352,8 +404,8 @@
              ========================================================================== -->
         <section id="ceremonyDetails" aria-label="Graduation ceremony details"
             class="w-full max-w-md sm:max-w-xl mt-7 z-10">
-            <div
-                class="bg-[#16212c]/82 backdrop-blur-2xl rounded-2xl border border-white/25 shadow-[0_22px_54px_-16px_rgba(8,15,24,0.65)] px-5 py-6 sm:px-8 sm:py-7 text-slate-100">
+            <div style="background-color: rgba(22, 33, 44, 0.80);"
+                class="backdrop-blur-2xl rounded-2xl border border-white/25 shadow-[0_22px_54px_-16px_rgba(8,15,24,0.65)] px-5 py-6 sm:px-8 sm:py-7 text-slate-100">
 
                 <!-- 1. Guest Greeting & Invitation Letter -->
                 <div class="pb-5 border-b border-white/15">
@@ -365,7 +417,7 @@
                             </p>
                             <p class="mt-1.5 text-[13px] text-slate-300 leading-relaxed">
                                 To join the graduation celebration of <span id="infoGraduateName"
-                                    class="text-[#f0d6f0] font-medium">Nguyễn Thuỵ Yến Vy</span>.
+                                    class="text-[#f0d6f0] font-medium">Phạm Ngọc Huệ</span>.
                             </p>
                         </div>
                         <span class="shrink-0 w-2 h-2 rounded-full bg-[#e6c6e6] mt-1.5 shadow-[0_0_8px_rgba(230,198,230,0.75)]" aria-hidden="true"></span>
@@ -373,15 +425,26 @@
 
                     <!-- Invitation Message -->
                     <div class="mt-4 pl-3.5 border-l-2 border-[#e6c6e6]/60">
-                        <p class="font-script italic text-[19px] sm:text-[21px] font-semibold text-[#f3dcf3] leading-snug">
-                            To the Special People in Vy's Life!
+                        <p class="font-mono text-[10.5px] tracking-[0.2em] text-[#adc0d2] uppercase">
+                            A MOMENT TO REMEMBER
                         </p>
-                        <p class="mt-1.5 text-[13px] sm:text-[13.5px] text-slate-200/95 leading-relaxed">
-                            You are warmly invited to join me in celebrating my graduation. It would mean so much to have you by my side as I mark this special milestone and create more beautiful memories together.
+                        <p class="mt-1 font-script italic text-[19px] sm:text-[21px] font-semibold text-[#f3dcf3] leading-snug">
+                            One chapter ends, another begins.
                         </p>
-                        <p class="mt-2 font-script italic text-[16px] font-semibold text-[#f3dcf3] text-right">
-                            With love, Yến Vy
+                        <p class="mt-2 text-[13px] sm:text-[13.5px] text-slate-200/95 leading-relaxed">
+                            Through every challenge, lesson, and little victory, this journey has brought me to a moment I will always cherish.
                         </p>
+                        <p class="mt-2 text-[13px] sm:text-[13.5px] text-slate-200/95 leading-relaxed">
+                            I would love to share this special occasion with you. Your presence would make this celebration even more memorable.
+                        </p>
+                        <div class="mt-2.5 text-right">
+                            <p class="font-script italic text-[16px] font-semibold text-[#f3dcf3] leading-snug">
+                                With gratitude,
+                            </p>
+                            <p class="font-script italic text-[17px] font-semibold text-white leading-snug">
+                                Ngoc Hue
+                            </p>
+                        </div>
                     </div>
                 </div>
 
@@ -418,7 +481,7 @@
                 <div class="divide-y divide-white/15 text-[13px]">
                     <div class="py-4 flex items-baseline justify-between gap-4">
                         <span class="font-mono text-[10px] tracking-[0.16em] text-[#adc0d2] uppercase shrink-0">Date & Time</span>
-                        <span id="infoDateTime" class="text-right font-medium text-white">Thursday, Dec 3, 2026 · 07:30 AM – 12:00 PM</span>
+                        <span id="infoDateTime" class="text-right font-medium text-white">Thursday, Dec 3, 2026 · 10:00 AM – 12:00 PM</span>
                     </div>
 
                     <div class="py-4 flex items-start justify-between gap-4">
@@ -518,13 +581,13 @@
                 const DEFAULT_GUEST_LABEL = 'You & Your Family';
 
                 const state = {
-                    name: 'Nguyễn Thuỵ Yến Vy',
+                    name: 'Phạm Ngọc Huệ',
                     attendee: getAttendeeFromUrl(),
                     header: 'GRADUATION 2026',
                     sub1: 'GRADUATION CEREMONY',
                     sub2: 'OFFICIAL INVITATION CARD',
-                    dateIso: '2026-12-03T07:30',
-                    dateDisplay: 'Thursday, Dec 3, 2026 · 07:30 AM – 12:00 PM',
+                    dateIso: '2026-12-03T10:00',
+                    dateDisplay: 'Thursday, Dec 3, 2026 · 10:00 AM – 12:00 PM',
                     venue: 'Main Hall, Ho Chi Minh City University of Architecture',
                     address: '196 Pasteur Street, Xuan Hoa Ward, Ho Chi Minh City, Vietnam'
                 };
@@ -695,7 +758,7 @@
                 setInterval(updateCountdown, 1000);
 
                 // ------------------------------------------------------------------
-                // 5. NHẠC NỀN JUNG KOOK — STILL WITH YOU (AUTOPLAY + UNLOCK ON TAP)
+                // 5. NHẠC NỀN TAYLOR SWIFT — SNOW ON THE BEACH (FT. LANA DEL REY)
                 // ------------------------------------------------------------------
                 const btnMusicToggle = document.getElementById('btnMusicToggle');
                 const musicLabel = document.getElementById('musicLabel');
@@ -716,8 +779,8 @@
                     isMusicPlaying = playing;
                     btnMusicToggle.classList.toggle('is-playing', playing);
                     musicLabel.textContent = playing
-                        ? 'SWIM · BTS'
-                        : 'Tap to play · SWIM (BTS)';
+                        ? 'Snow On The Beach · Taylor Swift'
+                        : 'Tap to play · Snow On The Beach';
                 }
 
                 function tryStartMusic(fromGesture = false) {
@@ -771,7 +834,7 @@
                         const playerVars = {
                             autoplay: 1,
                             loop: 1,
-                            playlist: 'esBNCgyf4Lc',
+                            playlist: 'ycE7bUq3-2k',
                             controls: 0,
                             disablekb: 1,
                             fs: 0,
@@ -785,7 +848,7 @@
                         ytPlayer = new YT.Player('ytPlayer', {
                             height: '1',
                             width: '1',
-                            videoId: 'esBNCgyf4Lc', // BTS - SWIM (Official Audio)
+                            videoId: 'ycE7bUq3-2k', // Taylor Swift - Snow On The Beach (Lyric Video) ft. Lana Del Rey
                             playerVars,
                             events: {
                                 onReady: (event) => {
