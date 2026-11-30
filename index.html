@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GRADUATION 2026 — Phạm Ngọc Huệ</title>
+    <title>GRADUATION 2026 — Danh Trần Hữu Trường</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -44,19 +44,19 @@
             width: 100%;
             min-height: 100vh;
             font-family: 'Inter', system-ui, sans-serif;
-            background-color: #0b1626;
-            color: #f1f5f9;
+            background-color: #120406;
+            color: #f8f1f1;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Background Hoa Huệ (BGNew.jpg) + Subtle Architectural Grid Overlay */
+        /* Background Playing Card Crimson (bg-chinh.jpg) + Subtle Architectural Grid Overlay */
         .satin-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background-image: url('./BGNew.jpg');
+            background-image: url('./bg-chinh.jpg');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -67,8 +67,8 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 228, 228, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 228, 228, 0.03) 1px, transparent 1px);
             background-size: 48px 48px;
         }
 
@@ -76,21 +76,21 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 45% 40%, rgba(15, 30, 56, 0.12) 0%, rgba(10, 22, 44, 0.38) 100%);
+            background: radial-gradient(circle at 45% 40%, rgba(36, 6, 10, 0.14) 0%, rgba(10, 2, 4, 0.46) 100%);
         }
 
         /* Frosted Bento Glass Surface */
         .bento-glass {
-            background: linear-gradient(155deg, rgb(52 89 143 / 0%) 0%, rgb(16 30 51 / 86%) 100%);
+            background: linear-gradient(155deg, rgba(42, 8, 12, 0.72) 0%, rgba(14, 3, 5, 0.90) 100%);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(245, 226, 200, 0.16);
             box-shadow:
-                0 20px 50px -16px rgba(4, 9, 18, 0.72),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+                0 20px 50px -16px rgba(8, 1, 3, 0.82),
+                inset 0 1px 0 rgba(255, 240, 220, 0.12);
         }
 
-        /* 3D Card Architecture (Vertical 9:16 Full Card) */
+        /* 3D Card Architecture (Vertical 2:3 Playing Card) */
         .card-stage-wrapper {
             position: relative;
             z-index: 10;
@@ -104,8 +104,8 @@
 
         .card-scene {
             perspective: 1400px;
-            width: min(300px, 78vw);
-            aspect-ratio: 9 / 16;
+            width: min(320px, 80vw);
+            aspect-ratio: 2 / 3;
             height: auto;
             position: relative;
             touch-action: pan-y;
@@ -131,7 +131,7 @@
             height: 22px;
             margin-top: 24px;
             border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(4, 10, 20, 0.58) 0%, rgba(4, 10, 20, 0.18) 52%, transparent 78%);
+            background: radial-gradient(ellipse at center, rgba(12, 2, 4, 0.72) 0%, rgba(12, 2, 4, 0.24) 52%, transparent 78%);
             filter: blur(8px);
             transition: transform 0.2s ease, opacity 0.2s ease;
             pointer-events: none;
@@ -141,8 +141,8 @@
             position: absolute;
             inset: 0;
             border-radius: 22px;
-            background: linear-gradient(135deg, #d7dce4 0%, #f5f7fa 45%, #aeb6c2 75%, #e6eaf0 100%);
-            border: 1px solid rgba(160, 170, 185, 0.55);
+            background: linear-gradient(135deg, #c7b4b7 0%, #f4ecee 45%, #8b6a6f 75%, #dfd1d3 100%);
+            border: 1px solid rgba(205, 175, 178, 0.55);
             pointer-events: none;
         }
 
@@ -155,21 +155,21 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 226, 228, 0.52);
             box-shadow:
-                0 24px 55px -14px rgba(4, 10, 22, 0.55),
-                0 0 0 1px rgba(175, 184, 198, 0.4),
-                inset 0 1px 1px rgba(255, 255, 255, 0.85);
+                0 24px 55px -14px rgba(12, 2, 4, 0.72),
+                0 0 0 1px rgba(185, 130, 136, 0.35),
+                inset 0 1px 1px rgba(255, 238, 238, 0.75);
         }
 
         .card-front {
             transform: translateZ(3.5px);
-            background-color: #3e5b78;
+            background-color: #c9463c;
         }
 
         .card-back {
             transform: rotateY(180deg) translateZ(3.5px);
-            background-color: #9ba0a6;
+            background-color: #240608;
         }
 
         .card-specular-sheen {
@@ -178,8 +178,8 @@
             background: linear-gradient(118deg,
                     transparent 32%,
                     rgba(255, 255, 255, 0.14) 44%,
-                    rgba(255, 255, 255, 0.56) 50%,
-                    rgba(220, 232, 250, 0.18) 56%,
+                    rgba(255, 255, 255, 0.52) 50%,
+                    rgba(255, 220, 224, 0.2) 56%,
                     transparent 68%);
             transform: translateX(var(--sheen-x, -45%)) translateY(var(--sheen-y, 0%)) rotate(8deg);
             pointer-events: none;
@@ -205,7 +205,7 @@
             width: 2px;
             height: 11px;
             border-radius: 999px;
-            background-color: #dbeafe;
+            background-color: #f3dfb9;
             transform-origin: bottom;
             transform: scaleY(0.35);
             transition: transform 0.2s ease;
@@ -232,69 +232,67 @@
 
 <body>
 
-    <!-- Background Music: Taylor Swift - Snow On The Beach (ft. Lana Del Rey) -->
-    <div id="ytMusicMount" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0;overflow:hidden;" aria-hidden="true">
-        <div id="ytPlayer"></div>
-    </div>
+    <!-- Background Music (Local MP3): Lyn - Beneath the Mask -->
+    <audio id="bgMusicAudio" src="./beneath-the-mask.mp3" loop preload="auto"></audio>
 
     <!-- Floating Music Pill -->
-    <button id="btnMusicToggle" type="button" aria-label="Toggle background music Snow On The Beach - Taylor Swift ft. Lana Del Rey"
-        style="background: rgba(13, 24, 41, 0.88);"
-        class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full backdrop-blur-xl border border-white/20 shadow-lg shadow-black/45 text-[11px] text-slate-100 hover:border-white/40 active:scale-95 transition-all">
+    <button id="btnMusicToggle" type="button" aria-label="Toggle background music Beneath the Mask - Lyn"
+        style="background: rgba(20, 4, 7, 0.92);"
+        class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full backdrop-blur-xl border border-amber-100/20 shadow-lg shadow-black/60 text-[11px] text-[#faf4ec] hover:border-amber-100/45 active:scale-95 transition-all">
         <span class="inline-flex items-end gap-[2.5px] h-3" aria-hidden="true">
             <span class="music-bar"></span>
             <span class="music-bar"></span>
             <span class="music-bar"></span>
         </span>
-        <span id="musicLabel" class="font-medium tracking-tight">Snow On The Beach · Taylor Swift</span>
+        <span id="musicLabel" class="font-medium tracking-tight">Beneath the Mask · Lyn</span>
     </button>
 
     <!-- Intro Gate: Architectural Exhibition Pass -->
-    <div id="introGate" class="fixed inset-0 z-50 flex items-center justify-center px-5 bg-[#070f1b]/90 backdrop-blur-2xl transition-all duration-700">
+    <div id="introGate" class="fixed inset-0 z-50 flex items-center justify-center px-5 bg-[#0d0204]/92 backdrop-blur-2xl transition-all duration-700">
         <div class="bento-glass relative w-full max-w-md rounded-3xl px-7 py-10 text-center overflow-hidden">
             <!-- Architectural corner crosshairs -->
-            <span class="absolute top-4 left-4 font-mono text-[11px] text-white/30 select-none" aria-hidden="true">+</span>
-            <span class="absolute top-4 right-4 font-mono text-[11px] text-white/30 select-none" aria-hidden="true">+</span>
-            <span class="absolute bottom-4 left-4 font-mono text-[11px] text-white/30 select-none" aria-hidden="true">+</span>
-            <span class="absolute bottom-4 right-4 font-mono text-[11px] text-white/30 select-none" aria-hidden="true">+</span>
+            <span class="absolute top-4 left-4 font-mono text-[11px] text-[#f3dfb9]/35 select-none" aria-hidden="true">+</span>
+            <span class="absolute top-4 right-4 font-mono text-[11px] text-[#f3dfb9]/35 select-none" aria-hidden="true">+</span>
+            <span class="absolute bottom-4 left-4 font-mono text-[11px] text-[#f3dfb9]/35 select-none" aria-hidden="true">+</span>
+            <span class="absolute bottom-4 right-4 font-mono text-[11px] text-[#f3dfb9]/35 select-none" aria-hidden="true">+</span>
 
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-200 animate-pulse"></span>
-                <span class="font-mono text-[10px] tracking-[0.22em] text-sky-100 uppercase">UAH · K21 Architecture</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-100/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="font-mono text-[10px] tracking-[0.22em] text-[#f5e7cf] uppercase">UAH · K21 Architecture</span>
             </div>
 
-            <h1 class="mt-6 font-script italic text-4xl sm:text-[42px] font-semibold text-white leading-none tracking-tight">
+            <h1 class="mt-6 font-script italic text-4xl sm:text-[42px] font-semibold text-[#fffaf4] leading-none tracking-tight">
                 Graduation Pass
             </h1>
-            <p class="mt-2 font-mono text-[10px] tracking-[0.22em] text-slate-300/80 uppercase">
+            <p class="mt-2 font-mono text-[10px] tracking-[0.22em] text-stone-300/90 uppercase">
                 03 · 12 · 2026 · Ho Chi Minh City
             </p>
 
-            <div class="my-6 border-t border-dashed border-white/20"></div>
+            <div class="my-6 border-t border-dashed border-amber-100/20"></div>
 
-            <p class="font-mono text-[10px] tracking-[0.2em] text-sky-200/80 uppercase">
+            <p class="font-mono text-[10px] tracking-[0.2em] text-[#e8cf9f] uppercase">
                 Reserved For
             </p>
-            <p id="introGuestName" class="mt-1.5 font-serif text-2xl sm:text-[27px] text-white">
+            <p id="introGuestName" class="mt-1.5 font-serif text-2xl sm:text-[27px] text-[#fffaf4]">
                 You & Your Family
             </p>
-            <p class="mt-2 text-[13px] text-slate-300">
-                Invited by <span class="text-white font-medium">Phạm Ngọc Huệ</span>
+            <p class="mt-2 text-[13px] text-stone-300">
+                Invited by <span class="text-[#fffaf4] font-medium">Danh Trần Hữu Trường</span>
             </p>
 
             <button id="btnOpenCard" type="button"
-                class="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-3.5 rounded-full bg-white hover:bg-sky-100 text-[#0b1626] text-xs font-semibold tracking-[0.2em] uppercase shadow-xl shadow-black/30 active:scale-95 transition-all">
+                class="mt-8 w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-3.5 rounded-full bg-[#faf4ec] hover:bg-[#f3dfb9] text-[#1a0508] text-xs font-semibold tracking-[0.2em] uppercase shadow-xl shadow-black/45 active:scale-95 transition-all">
                 <span>Open Invitation</span>
                 <span aria-hidden="true">→</span>
             </button>
 
-            <p class="mt-4 font-mono text-[10px] tracking-[0.14em] text-slate-400">
-                ♪ Snow On The Beach (ft. Lana Del Rey)
+            <p class="mt-4 font-mono text-[10px] tracking-[0.14em] text-stone-400">
+                ♪ Beneath the Mask · Lyn
             </p>
         </div>
     </div>
 
-    <!-- Background Hoa Huệ (BGNew.jpg) + Subtle Grid Backdrop -->
+    <!-- Background Playing Card Crimson (bg-chinh.jpg) + Subtle Grid Backdrop -->
     <div class="satin-backdrop" aria-hidden="true"></div>
 
     <!-- ==========================================================================
@@ -303,12 +301,12 @@
     <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24">
 
         <!-- Top Editorial Bar -->
-        <header class="flex items-center justify-between gap-4 pb-4 border-b border-white/25 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-white drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)]">
+        <header class="flex items-center justify-between gap-4 pb-4 border-b border-amber-100/25 text-[10px] sm:text-[11px] font-mono tracking-[0.18em] uppercase text-[#faf4ec] drop-shadow-[0_1px_6px_rgba(12,2,4,0.9)]">
             <span class="inline-flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-200"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                 <span>NO. 2026-GRAD · UAH K21</span>
             </span>
-            <span class="text-right truncate">Phạm Ngọc Huệ</span>
+            <span class="text-right truncate">Danh Trần Hữu Trường</span>
         </header>
 
         <!-- Two-Column Responsive Layout -->
@@ -332,7 +330,7 @@
                             <div class="card-face card-front">
                                 <div class="card-specular-sheen"></div>
                                 <div class="card-glare"></div>
-                                <img src="./card-front.jpg" alt="Graduation invitation card front"
+                                <img src="./Card-mattruoc.jpg" alt="Graduation invitation card front"
                                     class="w-full h-full object-cover object-center select-none pointer-events-none"
                                     draggable="false">
                             </div>
@@ -341,7 +339,7 @@
                             <div class="card-face card-back">
                                 <div class="card-specular-sheen"></div>
                                 <div class="card-glare"></div>
-                                <img src="./card-back.jpg" alt="Graduation invitation card back"
+                                <img src="./card-matsau.jpg" alt="Graduation invitation card back"
                                     class="w-full h-full object-cover object-center select-none pointer-events-none"
                                     draggable="false">
                             </div>
@@ -355,20 +353,20 @@
                 <!-- Interactive Controls Pill -->
                 <div class="mt-3 inline-flex items-center gap-1.5 p-1 rounded-full bento-glass">
                     <button id="btnShowFront" type="button"
-                        class="px-3.5 py-1.5 rounded-full text-[11px] font-medium text-white bg-white/15 hover:bg-white/25 transition-colors">
+                        class="px-3.5 py-1.5 rounded-full text-[11px] font-medium text-[#fffaf4] bg-white/15 hover:bg-white/25 transition-colors">
                         Portrait
                     </button>
                     <button id="btnShowBack" type="button"
-                        class="px-3.5 py-1.5 rounded-full text-[11px] font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                        class="px-3.5 py-1.5 rounded-full text-[11px] font-medium text-stone-300 hover:text-white hover:bg-white/10 transition-colors">
                         Ceremony
                     </button>
                     <span class="w-[1px] h-3.5 bg-white/15 mx-0.5"></span>
                     <button id="btnFlipManual" type="button"
-                        class="px-3 py-1.5 rounded-full font-mono text-[10px] tracking-wider uppercase text-sky-200 hover:bg-white/10 transition-colors">
+                        class="px-3 py-1.5 rounded-full font-mono text-[10px] tracking-wider uppercase text-[#f3dfb9] hover:bg-white/10 transition-colors">
                         Flip ↻
                     </button>
                 </div>
-                <p class="mt-2.5 text-[11px] text-white/95 tracking-wide text-center drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)]">
+                <p class="mt-2.5 text-[11px] text-[#faf4ec]/95 tracking-wide text-center drop-shadow-[0_1px_6px_rgba(12,2,4,0.9)]">
                     Drag card to inspect 3D · Tap to flip
                 </p>
             </section>
@@ -380,40 +378,37 @@
                 <div class="bento-glass rounded-3xl p-6 sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <p class="font-mono text-[10px] tracking-[0.22em] text-sky-200/85 uppercase">
+                            <p class="font-mono text-[10px] tracking-[0.22em] text-[#e8cf9f] uppercase">
                                 Cordially Inviting
                             </p>
-                            <h2 id="infoGuestName" class="mt-1 font-serif text-2xl sm:text-3xl font-medium text-white tracking-tight">
+                            <h2 id="infoGuestName" class="mt-1 font-serif text-2xl sm:text-3xl font-medium text-[#fffaf4] tracking-tight">
                                 You & Your Family
                             </h2>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] tracking-[0.16em] text-slate-200 uppercase">
+                        <span class="px-3 py-1 rounded-full bg-white/10 border border-amber-100/20 font-mono text-[10px] tracking-[0.16em] text-[#f5e7cf] uppercase">
                             Architecture · K21
                         </span>
                     </div>
 
-                    <p class="mt-2 text-[13px] text-slate-300">
-                        To celebrate the graduation of <span id="infoGraduateName" class="text-white font-semibold">Phạm Ngọc Huệ</span>
+                    <p class="mt-2 text-[13px] text-stone-300">
+                        To celebrate the graduation of <span id="infoGraduateName" class="text-[#fffaf4] font-semibold">Danh Trần Hữu Trường</span>
                     </p>
 
-                    <div class="mt-5 pt-5 border-t border-white/15">
-                        <p class="font-mono text-[10px] tracking-[0.22em] text-sky-200/85 uppercase">
+                    <div class="mt-5 pt-5 border-t border-amber-100/15">
+                        <p class="font-mono text-[10px] tracking-[0.22em] text-[#e8cf9f] uppercase">
                             A MOMENT TO REMEMBER
                         </p>
-                        <p class="mt-1.5 font-script italic text-2xl sm:text-[26px] font-semibold text-sky-100 leading-snug">
+                        <p class="mt-1.5 font-script italic text-2xl sm:text-[26px] font-semibold text-[#f7e7ca] leading-snug">
                             One chapter ends, another begins.
                         </p>
-                        <p class="mt-2.5 text-[13.5px] sm:text-sm text-slate-200/95 leading-relaxed">
-                            Through every challenge, lesson, and little victory, this journey has brought me to a moment I will always cherish.
-                        </p>
-                        <p class="mt-2 text-[13.5px] sm:text-sm text-slate-200/95 leading-relaxed">
-                            I would love to share this special occasion with you. Your presence would make this celebration even more memorable.
+                        <p class="mt-2.5 text-[13.5px] sm:text-sm text-[#efe7dd] leading-relaxed">
+                            I’d love to invite you to my graduation ceremony so we can capture these special moments together.
                         </p>
                         <div class="mt-4 flex items-end justify-between gap-4">
-                            <span class="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">Dec 03 · 2026</span>
+                            <span class="font-mono text-[10px] tracking-[0.18em] text-stone-400 uppercase">Dec 03 · 2026</span>
                             <div class="text-right">
-                                <p class="font-script italic text-[17px] font-semibold text-sky-100 leading-tight">With gratitude,</p>
-                                <p class="font-script italic text-[19px] font-semibold text-white leading-tight">Ngoc Hue</p>
+                                <p class="font-script italic text-[17px] font-semibold text-[#e8cf9f] leading-tight">With gratitude,</p>
+                                <p class="font-script italic text-[19px] font-semibold text-[#fffaf4] leading-tight">Danh Trần Hữu Trường</p>
                             </div>
                         </div>
                     </div>
@@ -422,20 +417,20 @@
                 <!-- 2. Countdown Bento Strip (4 Individual Glass Tiles) -->
                 <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5">
                     <div class="bento-glass rounded-2xl py-3.5 px-2 text-center">
-                        <div id="cdDays" class="font-mono text-2xl sm:text-3xl font-medium text-white tabular-nums">00</div>
-                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-300 uppercase mt-1">Days</div>
+                        <div id="cdDays" class="font-mono text-2xl sm:text-3xl font-medium text-[#fffaf4] tabular-nums">00</div>
+                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-stone-300 uppercase mt-1">Days</div>
                     </div>
                     <div class="bento-glass rounded-2xl py-3.5 px-2 text-center">
-                        <div id="cdHours" class="font-mono text-2xl sm:text-3xl font-medium text-white tabular-nums">00</div>
-                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-300 uppercase mt-1">Hours</div>
+                        <div id="cdHours" class="font-mono text-2xl sm:text-3xl font-medium text-[#fffaf4] tabular-nums">00</div>
+                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-stone-300 uppercase mt-1">Hours</div>
                     </div>
                     <div class="bento-glass rounded-2xl py-3.5 px-2 text-center">
-                        <div id="cdMinutes" class="font-mono text-2xl sm:text-3xl font-medium text-white tabular-nums">00</div>
-                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-300 uppercase mt-1">Mins</div>
+                        <div id="cdMinutes" class="font-mono text-2xl sm:text-3xl font-medium text-[#fffaf4] tabular-nums">00</div>
+                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-stone-300 uppercase mt-1">Mins</div>
                     </div>
                     <div class="bento-glass rounded-2xl py-3.5 px-2 text-center">
-                        <div id="cdSeconds" class="font-mono text-2xl sm:text-3xl font-medium text-sky-200 tabular-nums">00</div>
-                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-slate-300 uppercase mt-1">Secs</div>
+                        <div id="cdSeconds" class="font-mono text-2xl sm:text-3xl font-medium text-[#f3dfb9] tabular-nums">00</div>
+                        <div class="font-mono text-[9.5px] tracking-[0.16em] text-stone-300 uppercase mt-1">Secs</div>
                     </div>
                 </div>
 
@@ -444,12 +439,12 @@
                     <!-- Date & Time Card -->
                     <div class="bento-glass rounded-2xl p-5 flex flex-col justify-between">
                         <div>
-                            <p class="font-mono text-[10px] tracking-[0.2em] text-sky-200/85 uppercase">Date &amp; Time</p>
-                            <p class="mt-2 text-lg font-semibold text-white">Thursday, Dec 3, 2026</p>
-                            <p id="infoDateTime" class="mt-1 font-mono text-xs text-slate-300">10:00 AM – 12:00 PM</p>
+                            <p class="font-mono text-[10px] tracking-[0.2em] text-[#e8cf9f] uppercase">Date &amp; Time</p>
+                            <p class="mt-2 text-lg font-semibold text-[#fffaf4]">Thursday, Dec 3, 2026</p>
+                            <p id="infoDateTime" class="mt-1 font-mono text-xs text-stone-300">10:00 AM – 12:00 PM</p>
                         </div>
                         <button id="btnAddCalendar" type="button"
-                            class="mt-4 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white transition-colors">
+                            class="mt-4 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-900/40 border border-amber-100/15 text-xs font-medium text-[#faf4ec] transition-colors">
                             <span>Add to Calendar (.ics)</span>
                             <span aria-hidden="true">+</span>
                         </button>
@@ -458,18 +453,18 @@
                     <!-- Venue Card -->
                     <div class="bento-glass rounded-2xl p-5 flex flex-col justify-between">
                         <div>
-                            <p class="font-mono text-[10px] tracking-[0.2em] text-sky-200/85 uppercase">Venue</p>
-                            <p id="infoVenue" class="mt-2 text-[14px] font-semibold text-white leading-snug">
+                            <p class="font-mono text-[10px] tracking-[0.2em] text-[#e8cf9f] uppercase">Venue</p>
+                            <p id="infoVenue" class="mt-2 text-[14px] font-semibold text-[#fffaf4] leading-snug">
                                 Main Hall, HCMC University of Architecture
                             </p>
-                            <p id="infoAddress" class="mt-1 text-xs text-slate-300 leading-relaxed">
+                            <p id="infoAddress" class="mt-1 text-xs text-stone-300 leading-relaxed">
                                 196 Pasteur Street, Xuan Hoa Ward, Ho Chi Minh City
                             </p>
                         </div>
                         <a id="infoMapsBtn"
                             href="https://maps.google.com/?q=196+Pasteur+Street+Xuan+Hoa+Ward+Ho+Chi+Minh+City+Vietnam"
                             target="_blank" rel="noopener noreferrer"
-                            class="mt-4 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-sky-100 hover:text-white transition-colors">
+                            class="mt-4 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-900/40 border border-amber-100/15 text-xs font-medium text-[#f5e7cf] hover:text-white transition-colors">
                             <span>Open in Google Maps</span>
                             <span aria-hidden="true">↗</span>
                         </a>
@@ -482,50 +477,50 @@
 
                         <!-- Vertical Timeline -->
                         <div>
-                            <p class="font-mono text-[10px] tracking-[0.2em] text-sky-200/85 uppercase mb-4">Ceremony Timeline</p>
-                            <ol class="relative border-l border-white/20 ml-2 space-y-4">
+                            <p class="font-mono text-[10px] tracking-[0.2em] text-[#e8cf9f] uppercase mb-4">Ceremony Timeline</p>
+                            <ol class="relative border-l border-amber-100/20 ml-2 space-y-4">
                                 <li class="pl-5 relative">
-                                    <span class="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-slate-400"></span>
-                                    <p class="font-mono text-[11px] text-slate-300">07:30 – 08:00</p>
-                                    <p class="text-[13px] text-slate-100 mt-0.5">Guest Welcome &amp; Pre-Ceremony Photos</p>
+                                    <span class="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-stone-400"></span>
+                                    <p class="font-mono text-[11px] text-stone-300">07:30 – 08:00</p>
+                                    <p class="text-[13px] text-[#efe7dd] mt-0.5">Guest Welcome &amp; Pre-Ceremony Photos</p>
                                 </li>
                                 <li class="pl-5 relative">
-                                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-200 shadow-[0_0_10px_rgba(186,230,253,0.8)]"></span>
-                                    <p class="font-mono text-[11px] font-semibold text-sky-200">08:00 – 10:00</p>
-                                    <p class="text-[13.5px] font-medium text-white mt-0.5">Official Graduation Ceremony</p>
+                                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.85)]"></span>
+                                    <p class="font-mono text-[11px] font-semibold text-[#f3dfb9]">08:00 – 10:00</p>
+                                    <p class="text-[13.5px] font-medium text-[#fffaf4] mt-0.5">Official Graduation Ceremony</p>
                                 </li>
                                 <li class="pl-5 relative">
-                                    <span class="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-slate-400"></span>
-                                    <p class="font-mono text-[11px] text-slate-300">10:00 – 12:00</p>
-                                    <p class="text-[13px] text-slate-100 mt-0.5">Meet &amp; Greet, Photos &amp; Celebration</p>
+                                    <span class="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-stone-400"></span>
+                                    <p class="font-mono text-[11px] text-stone-300">10:00 – 12:00</p>
+                                    <p class="text-[13px] text-[#efe7dd] mt-0.5">Meet &amp; Greet, Photos &amp; Celebration</p>
                                 </li>
                             </ol>
                         </div>
 
                         <!-- Nearby Parking -->
-                        <div class="md:border-l md:border-white/15 md:pl-6">
-                            <p class="font-mono text-[10px] tracking-[0.2em] text-sky-200/85 uppercase mb-2">Nearby Parking</p>
-                            <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
+                        <div class="md:border-l md:border-amber-100/15 md:pl-6">
+                            <p class="font-mono text-[10px] tracking-[0.2em] text-[#e8cf9f] uppercase mb-2">Nearby Parking</p>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-3.5">
                                 On-campus parking is unavailable. Recommended lots within a short walk:
                             </p>
                             <div class="space-y-2.5">
                                 <a href="https://www.google.com/maps/search/?api=1&query=Cong+vien+CLB+Phan+Dinh+Phung+8+Vo+Van+Tan+Quan+3+Ho+Chi+Minh+City"
                                     target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition-colors">
+                                    class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-red-900/40 border border-amber-100/15 text-xs text-[#faf4ec] transition-colors">
                                     <span class="inline-flex items-center gap-2 min-w-0">
-                                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-[#0b1626] font-semibold shrink-0">01</span>
+                                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#f3dfb9] text-[#1a0508] font-semibold shrink-0">01</span>
                                         <span class="truncate">Phan Dinh Phung Club · 8 Vo Van Tan</span>
                                     </span>
-                                    <span class="text-sky-200 shrink-0" aria-hidden="true">↗</span>
+                                    <span class="text-[#e8cf9f] shrink-0" aria-hidden="true">↗</span>
                                 </a>
                                 <a href="https://www.google.com/maps/search/?api=1&query=Bo+Giao+duc+va+Dao+tao+3+Cong+truong+Quoc+te+Quan+3+Ho+Chi+Minh+City"
                                     target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition-colors">
+                                    class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-red-900/40 border border-amber-100/15 text-xs text-[#faf4ec] transition-colors">
                                     <span class="inline-flex items-center gap-2 min-w-0">
-                                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-[#0b1626] font-semibold shrink-0">02</span>
+                                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#f3dfb9] text-[#1a0508] font-semibold shrink-0">02</span>
                                         <span class="truncate">Ministry of Education · 3 Cong Truong Quoc Te</span>
                                     </span>
-                                    <span class="text-sky-200 shrink-0" aria-hidden="true">↗</span>
+                                    <span class="text-[#e8cf9f] shrink-0" aria-hidden="true">↗</span>
                                 </a>
                             </div>
                         </div>
@@ -536,8 +531,8 @@
             </section>
         </div>
 
-        <footer class="mt-10 text-center font-mono text-[10px] tracking-[0.22em] text-white/90 drop-shadow-[0_1px_6px_rgba(8,18,36,0.75)] uppercase">
-            GRADUATION 2026 · HCMC UNIVERSITY OF ARCHITECTURE · PHẠM NGỌC HUỆ
+        <footer class="mt-10 text-center font-mono text-[10px] tracking-[0.22em] text-[#faf4ec]/90 drop-shadow-[0_1px_6px_rgba(12,2,4,0.9)] uppercase">
+            GRADUATION 2026 · HCMC UNIVERSITY OF ARCHITECTURE · DANH TRẦN HỮU TRƯỜNG
         </footer>
     </main>
 
@@ -562,7 +557,7 @@
 
             const DEFAULT_GUEST_LABEL = 'You & Your Family';
             const state = {
-                name: 'Phạm Ngọc Huệ',
+                name: 'Danh Trần Hữu Trường',
                 attendee: getAttendeeFromUrl(),
                 dateIso: '2026-12-03T10:00',
                 dateDisplay: '10:00 AM – 12:00 PM',
@@ -614,10 +609,10 @@
                 const isFront = side === 0;
                 btnShowFront.classList.toggle('bg-white/15', isFront);
                 btnShowFront.classList.toggle('text-white', isFront);
-                btnShowFront.classList.toggle('text-slate-300', !isFront);
+                btnShowFront.classList.toggle('text-stone-300', !isFront);
                 btnShowBack.classList.toggle('bg-white/15', !isFront);
                 btnShowBack.classList.toggle('text-white', !isFront);
-                btnShowBack.classList.toggle('text-slate-300', isFront);
+                btnShowBack.classList.toggle('text-stone-300', isFront);
             }
 
             function animateCard() {
@@ -754,15 +749,15 @@
                 const ics = [
                     'BEGIN:VCALENDAR',
                     'VERSION:2.0',
-                    'PRODID:-//Graduation 2026//Pham Ngoc Hue//EN',
+                    'PRODID:-//Graduation 2026//Danh Tran Huu Truong//EN',
                     'BEGIN:VEVENT',
-                    'UID:grad-2026-pham-ngoc-hue@uah',
+                    'UID:grad-2026-danh-tran-huu-truong@uah',
                     'DTSTAMP:20261129T120000Z',
                     'DTSTART:20261203T030000Z',
                     'DTEND:20261203T050000Z',
-                    'SUMMARY:Graduation Celebration - Pham Ngoc Hue (UAH)',
+                    'SUMMARY:Graduation Celebration - Danh Tran Huu Truong (UAH)',
                     'LOCATION:Main Hall\\, HCMC University of Architecture\\, 196 Pasteur Street\\, Ho Chi Minh City',
-                    'DESCRIPTION:A Moment To Remember - Graduation Celebration of Pham Ngoc Hue (Architecture K21).',
+                    'DESCRIPTION:A Moment To Remember - Graduation Celebration of Danh Tran Huu Truong (Architecture K21).',
                     'END:VEVENT',
                     'END:VCALENDAR'
                 ].join('\r\n');
@@ -770,135 +765,80 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'Graduation-Pham-Ngoc-Hue.ics';
+                a.download = 'Graduation-Danh-Tran-Huu-Truong.ics';
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
                 URL.revokeObjectURL(url);
             });
 
-            // 5. Music Player (Taylor Swift - Snow On The Beach ft. Lana Del Rey only)
+            // 5. Music Player (Local MP3: Lyn - Beneath the Mask)
+            const bgMusicAudio = document.getElementById('bgMusicAudio');
             const btnMusicToggle = document.getElementById('btnMusicToggle');
             const musicLabel = document.getElementById('musicLabel');
 
             let isMusicPlaying = false;
             let userPaused = false;
-            let ytPlayer = null;
-            let ytReady = false;
-            let ytWaitingUnmute = false;
             let cardOpened = false;
 
             const introGate = document.getElementById('introGate');
             const btnOpenCard = document.getElementById('btnOpenCard');
 
+            if (bgMusicAudio) {
+                bgMusicAudio.volume = 0.75;
+                bgMusicAudio.addEventListener('play', () => updateMusicUI(true));
+                bgMusicAudio.addEventListener('pause', () => updateMusicUI(false));
+            }
+
             function updateMusicUI(playing) {
                 isMusicPlaying = playing;
                 btnMusicToggle.classList.toggle('is-playing', playing);
                 musicLabel.textContent = playing
-                    ? 'Snow On The Beach · Taylor Swift'
-                    : 'Tap to play · Snow On The Beach';
+                    ? 'Beneath the Mask · Lyn'
+                    : 'Tap to play · Beneath the Mask';
             }
 
-            function tryStartMusic(fromGesture = false) {
-                if (userPaused || isMusicPlaying) return;
-                if (ytReady && ytPlayer) {
-                    try {
-                        ytPlayer.unMute();
-                        ytPlayer.setVolume(75);
-                        ytPlayer.playVideo();
-                        ytWaitingUnmute = false;
-                        if (fromGesture) updateMusicUI(true);
-                    } catch (_) {}
+            function tryStartMusic() {
+                if (userPaused || isMusicPlaying || !bgMusicAudio) return;
+                const playPromise = bgMusicAudio.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        updateMusicUI(true);
+                    }).catch(() => {
+                        updateMusicUI(false);
+                    });
                 }
             }
 
             ['touchstart', 'pointerdown', 'click', 'keydown'].forEach((evt) => {
                 document.addEventListener(evt, (e) => {
                     if (e.target && btnMusicToggle.contains(e.target)) return;
-                    if (!isMusicPlaying && !userPaused) tryStartMusic(true);
+                    if (!isMusicPlaying && !userPaused) tryStartMusic();
                 }, { passive: true });
             });
 
             btnMusicToggle.addEventListener('click', () => {
+                if (!bgMusicAudio) return;
                 if (isMusicPlaying) {
                     userPaused = true;
-                    if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+                    bgMusicAudio.pause();
                     updateMusicUI(false);
                 } else {
                     userPaused = false;
-                    tryStartMusic(true);
+                    tryStartMusic();
                 }
             });
 
-            function loadYouTubeMusic() {
-                window.onYouTubeIframeAPIReady = function () {
-                    const playerVars = {
-                        autoplay: 1,
-                        loop: 1,
-                        playlist: 'ycE7bUq3-2k',
-                        controls: 0,
-                        disablekb: 1,
-                        fs: 0,
-                        playsinline: 1,
-                        rel: 0
-                    };
-                    if (window.location.origin && window.location.origin !== 'null') {
-                        playerVars.origin = window.location.origin;
-                    }
-
-                    ytPlayer = new YT.Player('ytPlayer', {
-                        height: '1',
-                        width: '1',
-                        videoId: 'ycE7bUq3-2k',
-                        playerVars,
-                        events: {
-                            onReady: (event) => {
-                                ytReady = true;
-                                if (userPaused) return;
-                                event.target.unMute();
-                                event.target.setVolume(75);
-                                event.target.playVideo();
-                                setTimeout(() => {
-                                    if (userPaused || isMusicPlaying) return;
-                                    try {
-                                        if (event.target.getPlayerState() !== YT.PlayerState.PLAYING) {
-                                            ytWaitingUnmute = true;
-                                            event.target.mute();
-                                            event.target.playVideo();
-                                        }
-                                    } catch (_) {}
-                                }, 700);
-                            },
-                            onStateChange: (event) => {
-                                if (event.data === YT.PlayerState.PLAYING) {
-                                    const muted = typeof event.target.isMuted === 'function' && event.target.isMuted();
-                                    updateMusicUI(!muted && !ytWaitingUnmute);
-                                } else if (event.data === YT.PlayerState.PAUSED) {
-                                    updateMusicUI(false);
-                                } else if (event.data === YT.PlayerState.ENDED) {
-                                    event.target.seekTo(0, true);
-                                    event.target.playVideo();
-                                }
-                            }
-                        }
-                    });
-                };
-
-                const tag = document.createElement('script');
-                tag.src = 'https://www.youtube.com/iframe_api';
-                document.head.appendChild(tag);
-            }
-
             syncUI();
             updateMusicUI(false);
-            loadYouTubeMusic();
+            tryStartMusic();
 
             btnOpenCard.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (cardOpened) return;
                 cardOpened = true;
                 userPaused = false;
-                tryStartMusic(true);
+                tryStartMusic();
 
                 introGate.classList.add('opacity-0', 'pointer-events-none', 'scale-[1.02]');
                 setTimeout(() => {
